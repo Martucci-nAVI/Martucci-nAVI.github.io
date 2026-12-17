@@ -35,6 +35,11 @@
      funcao, para, ano, texto ..  dados mostrados junto do vídeo
      destaque: true ............  o vídeo ocupa a linha inteira
      vertical: true ............  quadro em pé (Shorts já saem assim)
+     tocarAoAbrir: true ........  o vídeo começa sozinho quando a página abre,
+                                  sem som e com legendas (os navegadores só
+                                  permitem início automático sem som); um clique
+                                  no vídeo liga o som e volta ao início do trecho.
+                                  Vale para um vídeo só: o primeiro marcado.
    Com número ímpar de vídeos na seção, o primeiro fica grande sozinho.
    Para começar num ponto do vídeo, use o link com tempo (ex.: ...?t=35).
    ══════════════════════════════════════════════════════════════════════ */
@@ -52,13 +57,53 @@ const PERFIL = {
 const SECOES = [
 
   {
+    secao: "Manual do Mundo",
+    nota: "Editor-chefe de 2016 a 2018. Foram mais de 200 vídeos, três por semana, enquanto o canal crescia de 5 para 11 milhões de inscritos e passava de 1 bilhão de visualizações.",
+    itens: [
+      {
+        titulo: "Foto ou fake? Essas máquinas vão te enganar",
+        link: "https://youtu.be/OmuEcPZOjXg?t=897",
+        tocarAoAbrir: true,
+        funcao: "Consultoria em IA generativa",
+        ano: "2022",
+        texto: "Consultoria sobre Stable Diffusion para o segundo episódio da série SuperTech. O trecho começa no agradecimento do Iberê Thenório.",
+      },
+      {
+        titulo: "Pó caseiro para revelar impressões digitais",
+        link: "https://youtu.be/v77e6nxErdU",
+        funcao: "Edição e finalização de imagens",
+        ano: "2016",
+      },
+      {
+        titulo: "Entramos nas turbinas de Itaipu",
+        link: "https://www.youtube.com/watch?v=48IlepuOvLw",
+        funcao: "Edição e finalização de imagens",
+        ano: "2017",
+        texto: "Episódio da série Boravê gravado na usina de Itaipu.",
+      },
+      {
+        // Se criar uma playlist no YouTube, cole o link aqui: ela aparece em destaque.
+        titulo: "Seleção de vídeos que editei",
+        link: "",
+        funcao: "Edição e finalização de imagens",
+        destaque: true,
+      },
+      {
+        titulo: "Vídeos do Manual do Mundo como editor e líder de conteúdo",
+        link: "https://www.youtube.com/results?search_query=%22ivan+m+franco%22+manual+do+mundo",
+        texto: "Busca no YouTube pelos vídeos do canal com meu crédito.",
+      },
+    ],
+  },
+
+  {
     secao: "Institucional e eventos",
     nota: "",
     itens: [
       {
         titulo: "AEBr Summit 2024",
         link: "https://www.youtube.com/watch?v=E922HxmQsbU",
-        funcao: "Produção, direção e edição",
+        funcao: "Produção, direção, captação e edição",
         para: "Altruísmo Eficaz Brasil",
         ano: "2024",
         texto: "Vídeo oficial do primeiro evento de Altruísmo Eficaz do Brasil, que reuniu 220 participantes, 36 palestrantes e 26 sessões em um dia.",
@@ -68,40 +113,14 @@ const SECOES = [
   },
 
   {
-    secao: "Manual do Mundo",
-    nota: "Editor-chefe de 2016 a 2018. Foram mais de 200 vídeos, três por semana, enquanto o canal crescia de 5 para 11 milhões de inscritos e passava de 1 bilhão de visualizações.",
+    secao: "Amanhan com Ivan",
+    nota: "Série sobre inteligência artificial no canal da Little Brown Mouse.",
     itens: [
       {
-        // Crie a playlist no YouTube e cole o link aqui: ela aparece em destaque.
-        titulo: "Seleção de vídeos que editei",
-        link: "",
-        funcao: "Edição de imagem e finalização",
-        destaque: true,
-      },
-      {
-        titulo: "Como funciona um navio do Greenpeace",
-        link: "https://www.youtube.com/watch?v=uoOzvKRZGEs",
-        funcao: "Edição de imagem e finalização",
-        ano: "2018",
-        texto: "Episódio da série Boravê gravado a bordo de um navio do Greenpeace.",
-      },
-      {
-        titulo: "Implodimos um tambor de aço",
-        link: "https://www.youtube.com/watch?v=0SVFB9m7sTY",
-        funcao: "Edição de imagem e finalização",
-        texto: "Experiência de física sobre pressão atmosférica.",
-      },
-      {
-        titulo: "O spinner que cria animações",
-        link: "https://www.youtube.com/watch?v=Ho48XJ1HPzQ",
-        funcao: "Edição de imagem e finalização",
-        texto: "Como fazer um spinner que, filmado, exibe animações.",
-      },
-      {
-        titulo: "Foto ou fake? Essas máquinas vão te enganar",
-        link: "https://www.youtube.com/watch?v=OmuEcPZOjXg",
-        funcao: "Consultoria em IA generativa",
-        texto: "Consultoria sobre Stable Diffusion para o segundo episódio da série SuperTech.",
+        titulo: "A velocidade da transformação com inteligências artificiais",
+        link: "https://www.youtube.com/watch?v=ahgNix1MsIs",
+        funcao: "",   // ← preencha (ex.: "Roteiro, apresentação e edição")
+        texto: "Episódio 1 da série.",
       },
     ],
   },
@@ -116,32 +135,58 @@ const SECOES = [
         funcao: "Iluminação",
         para: "80,000 Hours (Londres)",
         ano: "2024–2026",
-        texto: "Atualizei a iluminação dos apresentadores; este é o primeiro episódio com a nova luz. Trabalho remoto e presencial em Londres, em que também ajudei a atualizar o sistema de acompanhamento de projetos da produção.",
+        texto: "Atualizei a iluminação dos apresentadores; este é o primeiro episódio com a nova luz. Trabalho freelance, remoto e presencial em Londres, em que também ajudei a atualizar o sistema de acompanhamento de projetos da produção.",
       },
     ],
   },
 
   {
-    secao: "Little Brown Mouse",
-    nota: "Supervisor de pós-produção e acessibilidade de 2018 a 2026, hoje consultor de pós-produção. Os vídeos abaixo, sobre inteligência artificial, foram publicados no canal da empresa.",
+    secao: "Cursos e vídeos educativos",
+    nota: "Na LBM Academy, escola virtual para tradutores audiovisuais, produzi, dirigi, apresentei e editei cursos em vídeo. O resultado levou à contratação para produzir os tutoriais oficiais do EZTitles.",
     itens: [
+      {
+        titulo: "Curso de Introdução ao Vídeo Digital",
+        link: "https://www.youtube.com/watch?v=KvQnpYegzQU&list=PL0BxhxFt71rZ4lflcEnHQrEbzTCRc7Iwq",
+        funcao: "Produção, direção, apresentação e edição",
+        para: "LBM Academy",
+        ano: "2021–2022",
+        texto: "Playlist com as aulas do curso.",
+      },
+      {
+        titulo: "Curso básico de uso do EZTitles",
+        link: "https://www.youtube.com/watch?v=H3_srG3UTHQ&list=PLeTr1uPK_LPCyzNNw4NFNHP54Cz6VmFY2",
+        funcao: "Produção",
+        para: "EZTitles Development Studio",
+        texto: "Playlist com os tutoriais oficiais do software de legendagem.",
+      },
       {
         titulo: "O que é IA em 2024? O presente e o futuro da inteligência artificial",
         link: "https://www.youtube.com/watch?v=3Ah1qbz1mYs",
-        funcao: "",   // ← preencha (ex.: "Roteiro, direção e edição")
-      },
-      {
-        titulo: "Amanhan com Ivan: a velocidade da transformação com inteligências artificiais",
-        link: "https://www.youtube.com/watch?v=ahgNix1MsIs&t=114s",
         funcao: "",   // ← preencha
-        texto: "Episódio 1 da série.",
+        para: "Little Brown Mouse",
       },
+    ],
+  },
+
+  {
+    secao: "Riot Games Brasil",
+    nota: "",
+    itens: [
       {
-        titulo: "Amanhan com Ivan: IAs e vídeo digital, o que é real?",
-        link: "https://www.youtube.com/watch?v=Tw5FoIw3xYI",
-        funcao: "",   // ← preencha
-        texto: "Episódio 2 da série.",
+        titulo: "Programa Conexão",
+        link: "https://www.youtube.com/watch?v=zR1VuJ3dR3o&list=PLorRHLEoxRIKqqnSrjA1yL8EoeaaRo7n5",
+        funcao: "Produção de vídeos",
+        para: "Riot Games Brasil e Tabasco Filmes",
+        ano: "2018",
+        texto: "Vídeos para o Campeonato Brasileiro de League of Legends, o Mid-Season Invitational e o programa Conexão, no canal oficial da Riot no Brasil. O link abre a playlist do programa.",
       },
+    ],
+  },
+
+  {
+    secao: "Pós-produção e acessibilidade",
+    nota: "Na Little Brown Mouse, fui supervisor de pós-produção e acessibilidade de 2018 a 2026 e hoje sou consultor de pós-produção.",
+    itens: [
       {
         // Cole aqui o link da pasta do Drive. Só material público ou autorizado.
         titulo: "Exemplos de pós-produção e acessibilidade",
@@ -183,9 +228,11 @@ const SECOES = [
 const SOBRE = [
   ["Consultor de pós-produção", ["Little Brown Mouse, desde 2026"]],
   ["Supervisor de pós-produção e acessibilidade", ["Little Brown Mouse, 2018–2026", "Libras, audiodescrição e legendas descritivas"]],
-  ["Iluminação e acompanhamento de projetos", ["80,000 Hours Podcast (Londres), 2024–2026"]],
-  ["Idealização e produção", ["Oficinas de cinema e poesia, Lei Paulo Gustavo, 2024", "Mais de 20 curtas orientados"]],
+  ["Iluminação e acompanhamento de projetos", ["80,000 Hours Podcast (Londres), 2024–2026", "Freelance, remoto e presencial"]],
+  ["Idealização e produção", ["Oficinas de cinema e poesia em Poços de Caldas, Lei Paulo Gustavo, 2024", "Mais de 20 curtas orientados, exibidos no Espaço Cultural da Urca"]],
+  ["Produtor, diretor e apresentador", ["LBM Academy, 2021–2022", "Cursos em vídeo para tradutores audiovisuais"]],
   ["Montagem de estúdios", ["Dois estúdios de vídeo, 2018 e 2021", "Iluminação, fundo infinito e tratamento acústico"]],
+  ["Produção de vídeos", ["Riot Games Brasil e Tabasco Filmes, 2018"]],
   ["Editor-chefe", ["Manual do Mundo, 2016–2018"]],
   ["Edição, direção e coordenação de pós-produção", ["Primo Filmes e projetos independentes, 2004–2016"]],
   ["Graduação", ["Cinema (Imagem e Som), UFSCar, 2009", "Ênfase em roteiro e direção"]],
@@ -193,7 +240,7 @@ const SOBRE = [
   ["Cursos", ["After Effects avançado (2018) e Especialização em Fotografia, Alison (2016)"]],
   ["Edição e pós", ["Premiere Pro, After Effects, DaVinci Resolve, Final Cut Pro, Avid Media Composer, Photoshop e Illustrator"]],
   ["Áudio", ["Logic Pro e Pro Tools"]],
-  ["Idiomas", ["Português (nativo) e inglês (fluente)"]],
+  ["Idiomas", ["Português (nativo), inglês (fluente) e espanhol (básico)"]],
 ];
 
 /* ══════════════════════════ FIM DA EDIÇÃO ══════════════════════════════
@@ -264,8 +311,8 @@ main:focus{outline:none}
 .quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--preto)}
 .quadro-acao{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;text-decoration:none}
 .quadro-acao:focus-visible{outline-offset:-4px}
-.quadro:has(.quadro-acao:focus-visible){overflow:visible;outline:2px solid var(--branco);outline-offset:4px}
-.quadro:has(.quadro-acao:focus-visible) .quadro-acao{outline:none;border-radius:3px;overflow:hidden}
+.quadro:has(.quadro-acao:focus-visible),.quadro:has(.som:focus-visible){overflow:visible;outline:2px solid var(--branco);outline-offset:4px}
+.quadro:has(.quadro-acao:focus-visible) .quadro-acao,.quadro:has(.som:focus-visible) .som{outline:none;border-radius:3px;overflow:hidden}
 .quadro-acao img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .quadro-nome{position:absolute;inset:0;display:flex;align-items:center;padding:1.5rem 1.5rem 4.5rem;color:var(--cinza);font-weight:700;font-stretch:112%;font-size:clamp(1.1rem,2.2vw,1.6rem);line-height:1.15}
 .com-imagem .quadro-nome{display:none}
@@ -273,6 +320,11 @@ main:focus{outline:none}
 .tarja svg{width:.72rem;height:.82rem;flex:none;fill:currentColor}
 .quadro-acao:hover .tarja,.quadro-acao:focus-visible .tarja{background:var(--branco);color:var(--preto)}
 .com-player .quadro-acao{visibility:hidden}
+.som{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.som:focus-visible{outline-offset:-4px}
+.som .tarja{top:clamp(.7rem,1.6vw,1.1rem);bottom:auto;background:var(--branco);color:var(--preto)}
+.som .tarja svg{width:1.05rem;height:.9rem}
+.som:hover .tarja,.som:focus-visible .tarja{background:var(--preto);color:var(--branco)}
 
 .ficha{min-width:0;padding-top:1rem}
 .item--amplo .ficha{padding-top:0}
@@ -976,6 +1028,7 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
   if (!naWeb) avisar("Pré-visualização fora da web: aqui os vídeos abrem no site de origem. Na página publicada, eles tocam aqui mesmo.");
 
   var ICONE = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>';
+  var ICONE_SOM = '<svg viewBox="0 0 17 14" aria-hidden="true"><path d="M0 4.6h3.3L8 .8v12.4L3.3 9.4H0z"/><path d="M10.6 4.3a3.8 3.8 0 0 1 0 5.4M12.9 2a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
   function segundos(v) {
     if (!v) return 0;
@@ -1016,13 +1069,16 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
     return { tipo: "link", origem: nomes[host] || host, generico: !nomes[host], url: u.href };
   }
 
-  function enderecoDoPlayer(v) {
+  // semSom: prévia que começa sozinha ao abrir a página (sem som e com legendas).
+  function enderecoDoPlayer(v, semSom) {
     var p = new URLSearchParams({ autoplay: "1" });
     if (v.tipo === "vimeo") {
       if (v.h) p.set("h", v.h);
+      if (semSom) p.set("muted", "1");
       return "https://player.vimeo.com/video/" + v.id + "?" + p;
     }
     p.set("rel", "0"); p.set("playsinline", "1");
+    if (semSom) { p.set("mute", "1"); p.set("cc_load_policy", "1"); p.set("cc_lang_pref", "pt"); }
     if (v.inicio) p.set("start", String(v.inicio));
     if (v.lista) p.set("list", v.lista);
     return "https://www.youtube-nocookie.com/embed/" + (v.id || "videoseries") + "?" + p;
@@ -1042,6 +1098,43 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
 
   /* ── Player: um vídeo por vez ── */
   var atual = null;
+  var previa = null;   // vídeo que começou sozinho, sem som
+  var PERMISSOES = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+  function pararPrevia() {
+    if (!previa) return null;
+    var art = previa, quadro = $(".quadro", art), f = $("iframe", quadro), b = $(".som", quadro);
+    if (f) f.remove();
+    if (b) b.remove();
+    quadro.classList.remove("com-player");
+    $(".fechar", art).hidden = true;
+    previa = null;
+    return $(".quadro-acao", art);
+  }
+
+  // Início automático: os navegadores só deixam um vídeo começar sozinho se estiver sem som.
+  // Um botão transparente cobre o quadro; o clique troca a prévia pelo player com som.
+  function tocarSemSom(art, v, titulo) {
+    var quadro = $(".quadro", art);
+    quadro.appendChild(el("iframe", {
+      src: enderecoDoPlayer(v, true),
+      title: titulo + " (prévia sem som)",
+      allow: PERMISSOES,
+      allowfullscreen: true,
+      referrerpolicy: "strict-origin-when-cross-origin",
+      tabindex: "-1"
+    }));
+    var som = el("button", { type: "button", class: "som", "aria-label": "Ativar o som e voltar ao início do trecho: " + titulo });
+    var tarja = el("span", { class: "tarja", "aria-hidden": "true" });
+    tarja.innerHTML = ICONE_SOM;
+    tarja.appendChild(document.createTextNode("Ativar som"));
+    som.appendChild(tarja);
+    som.addEventListener("click", function () { tocar(art, v, titulo); });
+    quadro.appendChild(som);
+    quadro.classList.add("com-player");
+    $(".fechar", art).hidden = false;
+    previa = art;
+  }
 
   function fechar() {
     if (!atual) return null;
@@ -1057,12 +1150,13 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
   }
 
   function tocar(art, v, titulo) {
+    pararPrevia();
     fechar();
     var quadro = $(".quadro", art);
     var f = el("iframe", {
       src: enderecoDoPlayer(v),
       title: titulo,
-      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      allow: PERMISSOES,
       allowfullscreen: true,
       referrerpolicy: "strict-origin-when-cross-origin"
     });
@@ -1077,12 +1171,14 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
     quadro.scrollIntoView({ block: "nearest" });
   }
 
+  function fecharTudo() { var a = pararPrevia(), b = fechar(); return b || a; }
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && atual) { var b = fechar(); if (b) b.focus(); }
+    if (e.key === "Escape" && (atual || previa)) { var b = fecharTudo(); if (b) b.focus(); }
   });
 
   /* ── Montagem ── */
-  var usados = {}, primeiraImagem = true;
+  var usados = {}, primeiraImagem = true, aoAbrir = null;
 
   function miniatura(v, quadro) {
     if (v.tipo !== "youtube" || !v.id) return null;
@@ -1122,7 +1218,8 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
 
     var tally = el("span", { class: "tally", role: "img", "aria-label": "Reproduzindo", hidden: true });
     var botaoFechar = el("button", { type: "button", class: "fechar", hidden: true }, "Fechar vídeo");
-    botaoFechar.addEventListener("click", function () { var b = fechar(); if (b) b.focus(); });
+    botaoFechar.addEventListener("click", function () { var b = fecharTudo(); if (b) b.focus(); });
+    if (item.tocarAoAbrir === true && !aoAbrir) aoAbrir = { art: art, v: v, titulo: titulo };
 
     var ficha = el("div", { class: "ficha" },
       el("h3", null, tally, titulo),
@@ -1221,10 +1318,17 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
   montarSecoes();
 
   // Link direto para um trabalho (ex.: endereço#t-aebr-summit-2024)
-  if (location.hash.length > 1) {
+  var comAlvo = location.hash.length > 1;
+  if (comAlvo) {
     var alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (alvo) alvo.scrollIntoView();
   }
+
+  // Vídeo marcado com tocarAoAbrir: começa sozinho, sem som. Não começa para quem pediu
+  // menos movimento ou economia de dados, nem quando o endereço aponta para outro trabalho.
+  var menosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var economia = navigator.connection && navigator.connection.saveData;
+  if (aoAbrir && naWeb && !menosMovimento && !economia && !comAlvo) tocarSemSom(aoAbrir.art, aoAbrir.v, aoAbrir.titulo);
 })();
 </script>
 </body>
