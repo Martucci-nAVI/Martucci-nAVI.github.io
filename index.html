@@ -35,11 +35,12 @@
      funcao, para, ano, texto ..  dados mostrados junto do vídeo
      destaque: true ............  o vídeo ocupa a linha inteira
      vertical: true ............  quadro em pé (Shorts já saem assim)
+     soBotao: true .............  mostra só um botão para o link, sem player
      tocarAoAbrir: true ........  o vídeo começa sozinho quando a página abre,
                                   sem som e com legendas (os navegadores só
-                                  permitem início automático sem som); um clique
-                                  no vídeo liga o som e volta ao início do trecho.
-                                  Vale para um vídeo só: o primeiro marcado.
+                                  permitem início automático sem som). Vale para
+                                  um vídeo só. Atenção: em vídeos com anúncios,
+                                  a página abre mostrando o anúncio.
    Com número ímpar de vídeos na seção, o primeiro fica grande sozinho.
    Para começar num ponto do vídeo, use o link com tempo (ex.: ...?t=35).
    ══════════════════════════════════════════════════════════════════════ */
@@ -58,12 +59,12 @@ const SECOES = [
 
   {
     secao: "Manual do Mundo",
-    nota: "Editor-chefe de 2016 a 2018. Foram mais de 200 vídeos, três por semana, enquanto o canal crescia de 5 para 11 milhões de inscritos e passava de 1 bilhão de visualizações.",
+    nota: "Editor-chefe e criador de conteúdo de 2016 a 2018. Foram mais de 200 vídeos, três por semana, enquanto o canal crescia de 5 para 11 milhões de inscritos e passava de 1 bilhão de visualizações.",
     itens: [
       {
         titulo: "Foto ou fake? Essas máquinas vão te enganar",
         link: "https://youtu.be/OmuEcPZOjXg?t=897",
-        tocarAoAbrir: true,
+        tocarAoAbrir: false,   // desligado: o YouTube exibe anúncios antes deste vídeo
         funcao: "Consultoria em IA generativa",
         ano: "2022",
         texto: "Consultoria sobre Stable Diffusion para o segundo episódio da série SuperTech. O trecho começa no agradecimento do Iberê Thenório.",
@@ -119,8 +120,9 @@ const SECOES = [
       {
         titulo: "A velocidade da transformação com inteligências artificiais",
         link: "https://www.youtube.com/watch?v=ahgNix1MsIs",
-        funcao: "",   // ← preencha (ex.: "Roteiro, apresentação e edição")
-        texto: "Episódio 1 da série.",
+        funcao: "Apresentação",   // se também fez roteiro, direção ou edição, acrescente aqui
+        ano: "2023",
+        texto: "Episódio de estreia da série.",
       },
     ],
   },
@@ -141,7 +143,7 @@ const SECOES = [
   },
 
   {
-    secao: "Cursos e vídeos educativos",
+    secao: "Cursos e palestras",
     nota: "Na LBM Academy, escola virtual para tradutores audiovisuais, produzi, dirigi, apresentei e editei cursos em vídeo. O resultado levou à contratação para produzir os tutoriais oficiais do EZTitles.",
     itens: [
       {
@@ -150,20 +152,23 @@ const SECOES = [
         funcao: "Produção, direção, apresentação e edição",
         para: "LBM Academy",
         ano: "2021–2022",
-        texto: "Playlist com as aulas do curso.",
+        texto: "Playlist com as aulas do curso, publicadas no YouTube em 2025.",
       },
       {
         titulo: "Curso básico de uso do EZTitles",
         link: "https://www.youtube.com/watch?v=H3_srG3UTHQ&list=PLeTr1uPK_LPCyzNNw4NFNHP54Cz6VmFY2",
         funcao: "Produção",
         para: "EZTitles Development Studio",
+        ano: "2023",
         texto: "Playlist com os tutoriais oficiais do software de legendagem.",
       },
       {
         titulo: "O que é IA em 2024? O presente e o futuro da inteligência artificial",
         link: "https://www.youtube.com/watch?v=3Ah1qbz1mYs",
-        funcao: "",   // ← preencha
+        funcao: "Palestra",
         para: "Little Brown Mouse",
+        ano: "2024",
+        texto: "Registro de uma palestra de julho de 2024.",
       },
     ],
   },
@@ -174,11 +179,14 @@ const SECOES = [
     itens: [
       {
         titulo: "Programa Conexão",
-        link: "https://www.youtube.com/watch?v=zR1VuJ3dR3o&list=PLorRHLEoxRIKqqnSrjA1yL8EoeaaRo7n5",
+        // A playlist começa em episódios de 2017. Para mostrar um player, troque o link
+        // por um episódio de 2018 em que você trabalhou e apague a linha "soBotao".
+        link: "https://www.youtube.com/playlist?list=PLorRHLEoxRIKqqnSrjA1yL8EoeaaRo7n5",
+        soBotao: true,
         funcao: "Produção de vídeos",
         para: "Riot Games Brasil e Tabasco Filmes",
         ano: "2018",
-        texto: "Vídeos para o Campeonato Brasileiro de League of Legends, o Mid-Season Invitational e o programa Conexão, no canal oficial da Riot no Brasil. O link abre a playlist do programa.",
+        texto: "Vídeos para o Campeonato Brasileiro de League of Legends, o Mid-Season Invitational e o programa Conexão, no canal oficial da Riot no Brasil. O botão abre a playlist do programa.",
       },
     ],
   },
@@ -216,7 +224,8 @@ const SECOES = [
       {
         titulo: "m_art_ucci no YouTube",
         link: "https://www.youtube.com/@m_art_ucci",
-        texto: "Tutoriais em português sobre ferramentas de IA generativa. 5 mil inscritos e mais de 100 mil visualizações.",
+        ano: "Desde 2022",
+        texto: "Tutoriais em português sobre ferramentas de IA generativa: 5 mil inscritos e mais de 100 mil visualizações. O canal acompanha a comunidade Stable Diffusion Brasil, com cerca de 1.500 membros no Discord.",
       },
     ],
   },
@@ -233,13 +242,14 @@ const SOBRE = [
   ["Produtor, diretor e apresentador", ["LBM Academy, 2021–2022", "Cursos em vídeo para tradutores audiovisuais"]],
   ["Montagem de estúdios", ["Dois estúdios de vídeo, 2018 e 2021", "Iluminação, fundo infinito e tratamento acústico"]],
   ["Produção de vídeos", ["Riot Games Brasil e Tabasco Filmes, 2018"]],
-  ["Editor-chefe", ["Manual do Mundo, 2016–2018"]],
+  ["Editor-chefe e criador de conteúdo", ["Manual do Mundo, 2016–2018"]],
   ["Edição, direção e coordenação de pós-produção", ["Primo Filmes e projetos independentes, 2004–2016"]],
   ["Graduação", ["Cinema (Imagem e Som), UFSCar, 2009", "Ênfase em roteiro e direção"]],
   ["Pós-graduação", ["MBA em Ciência de Dados e Inteligência Artificial, PUCRS, 2023"]],
-  ["Cursos", ["After Effects avançado (2018) e Especialização em Fotografia, Alison (2016)"]],
+  ["Cursos", ["After Effects avançado (2018); Especialização em Fotografia, Alison em parceria com Harvard (2016); Teatro, comédia e improviso, Escola Téspis (2002–2003)"]],
   ["Edição e pós", ["Premiere Pro, After Effects, DaVinci Resolve, Final Cut Pro, Avid Media Composer, Photoshop e Illustrator"]],
-  ["Áudio", ["Logic Pro e Pro Tools"]],
+  ["Áudio", ["Mixagem e finalização em Logic Pro e Pro Tools"]],
+  ["Produção", ["Roteiro, direção de cena e de atores, iluminação, enquadramento, fotografia, produção de podcast, gestão de equipe e de prazos"]],
   ["Idiomas", ["Português (nativo), inglês (fluente) e espanhol (básico)"]],
 ];
 
@@ -311,8 +321,8 @@ main:focus{outline:none}
 .quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--preto)}
 .quadro-acao{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;text-decoration:none}
 .quadro-acao:focus-visible{outline-offset:-4px}
-.quadro:has(.quadro-acao:focus-visible),.quadro:has(.som:focus-visible){overflow:visible;outline:2px solid var(--branco);outline-offset:4px}
-.quadro:has(.quadro-acao:focus-visible) .quadro-acao,.quadro:has(.som:focus-visible) .som{outline:none;border-radius:3px;overflow:hidden}
+.quadro:has(.quadro-acao:focus-visible){overflow:visible;outline:2px solid var(--branco);outline-offset:4px}
+.quadro:has(.quadro-acao:focus-visible) .quadro-acao{outline:none;border-radius:3px;overflow:hidden}
 .quadro-acao img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .quadro-nome{position:absolute;inset:0;display:flex;align-items:center;padding:1.5rem 1.5rem 4.5rem;color:var(--cinza);font-weight:700;font-stretch:112%;font-size:clamp(1.1rem,2.2vw,1.6rem);line-height:1.15}
 .com-imagem .quadro-nome{display:none}
@@ -320,9 +330,8 @@ main:focus{outline:none}
 .tarja svg{width:.72rem;height:.82rem;flex:none;fill:currentColor}
 .quadro-acao:hover .tarja,.quadro-acao:focus-visible .tarja{background:var(--branco);color:var(--preto)}
 .com-player .quadro-acao{visibility:hidden}
-.som{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left}
-.som:focus-visible{outline-offset:-4px}
-.som .tarja{top:clamp(.7rem,1.6vw,1.1rem);bottom:auto;background:var(--branco);color:var(--preto)}
+.som{position:absolute;left:clamp(.7rem,1.6vw,1.1rem);top:clamp(.7rem,1.6vw,1.1rem);padding:0;border:0;background:none;cursor:pointer}
+.som .tarja{position:static;background:var(--branco);color:var(--preto)}
 .som .tarja svg{width:1.05rem;height:.9rem}
 .som:hover .tarja,.som:focus-visible .tarja{background:var(--preto);color:var(--branco)}
 
@@ -1113,7 +1122,7 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
   }
 
   // Início automático: os navegadores só deixam um vídeo começar sozinho se estiver sem som.
-  // Um botão transparente cobre o quadro; o clique troca a prévia pelo player com som.
+  // O botão "Ativar som" troca a prévia pelo player com som, do início do trecho.
   function tocarSemSom(art, v, titulo) {
     var quadro = $(".quadro", art);
     quadro.appendChild(el("iframe", {
@@ -1121,8 +1130,7 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
       title: titulo + " (prévia sem som)",
       allow: PERMISSOES,
       allowfullscreen: true,
-      referrerpolicy: "strict-origin-when-cross-origin",
-      tabindex: "-1"
+      referrerpolicy: "strict-origin-when-cross-origin"
     }));
     var som = el("button", { type: "button", class: "som", "aria-label": "Ativar o som e voltar ao início do trecho: " + titulo });
     var tarja = el("span", { class: "tarja", "aria-hidden": "true" });
@@ -1250,8 +1258,9 @@ cEu93AVKECde9HCW5Y+qvbBpxoS55s30Q7NkzGQyKDHjdkyDfcxSuXNPN0vhKtrPSpFZypjJ2cw9eIw8
                                    .filter(function (p) { return p.v; });
       if (!pares.length) return;
 
-      var videos = pares.filter(function (p) { return p.v.tipo !== "link"; });
-      var elos = pares.filter(function (p) { return p.v.tipo === "link"; });
+      var soBotao = function (p) { return p.v.tipo === "link" || p.item.soBotao === true; };
+      var videos = pares.filter(function (p) { return !soBotao(p); });
+      var elos = pares.filter(soBotao);
       var deitados = videos.filter(function (p) { return !(p.item.vertical === true || p.v.vertical); });
       var empe = videos.filter(function (p) { return p.item.vertical === true || p.v.vertical; });
 
